@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Payroll Settings{% endblock %}
+{% block content %}
+<header class="page-header">
+    <h1>Payroll Settings</h1>
+    <a class="button" href="{% url 'admin:payroll_fiscalyear_changelist' %}">Manage fiscal years</a>
+</header>
+{% for year in fiscal_years %}
+<section class="payroll-section">
+    <h2>FY {{ year.name }}</h2>
+    <p>{{ year.start_month|date:"F Y" }} through {{ year.end_month|date:"F Y" }}</p>
+    <dl class="card details">
+        <div><dt>Employee SSF</dt><dd>{{ year.employee_ssf_rate }}%</dd></div>
+        <div><dt>Employer SSF</dt><dd>{{ year.employer_ssf_rate }}%</dd></div>
+        <div><dt>Internal security fund</dt><dd>{{ year.security_fund_rate }}%</dd></div>
+        <div><dt>Overtime multiplier</dt><dd>{{ year.overtime_multiplier }} &times;</dd></div>
+    </dl>
+    <div class="card table-wrap">
+        <table>
+            <caption>Annual income tax slabs</caption>
+            <thead><tr><th scope="col">Slab</th><th scope="col">Cumulative ceiling (NPR)</th><th scope="col">Rate</th></tr></thead>
+            <tbody>
+                {% for slab in year.tax_slabs.all %}
+                    <tr><td>{{ slab.position }}</td><td>{% if slab.upper_limit is None %}Unlimited{% else %}{{ slab.upper_limit|floatformat:"2g" }}{% endif %}</td><td>{{ slab.rate }}%</td></tr>
+                {% empty %}
+                    <tr><td colspan="3">No tax slabs configured.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% empty %}
+<p>No fiscal years configured.</p>
+{% endfor %}
+{% endblock %}

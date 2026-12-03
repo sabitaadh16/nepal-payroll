@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ employee.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'employees:list' %}">Back to employees</a>
+<header class="page-header">
+    <div>
+        <h1>{{ employee.name }}</h1>
+        <p class="subtitle">{{ employee.employee_id }} &middot; {{ employee.designation }}</p>
+    </div>
+    <div class="actions">
+        <a class="button" href="{% url 'employees:edit' employee.pk %}">Edit employee</a>
+        <a class="button secondary" href="{% url 'employees:delete' employee.pk %}">Delete</a>
+    </div>
+</header>
+<dl class="card details">
+    <div><dt>Department</dt><dd>{{ employee.department }}</dd></div>
+    <div><dt>Employment type</dt><dd>{{ employee.get_employment_type_display }}</dd></div>
+    <div><dt>Status</dt><dd>{% include "employees/status.html" %}</dd></div>
+    <div><dt>Joining date</dt><dd>{{ employee.joining_date|date:"j M Y" }}</dd></div>
+    <div><dt>Basic salary</dt><dd>NPR {{ employee.basic_salary|floatformat:"2g" }}</dd></div>
+    <div><dt>Bank name</dt><dd>{{ employee.bank_name|default:"—" }}</dd></div>
+    <div><dt>Bank account number</dt><dd>{{ employee.bank_account_number|default:"—" }}</dd></div>
+</dl>
+{% endblock %}

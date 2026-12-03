@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Salary advances{% endblock %}
+{% block content %}
+<header class="page-header"><h1>Salary advances</h1></header>
+<form method="post" class="card form-card">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="button">Issue advance</button>
+</form>
+<h2>Advance balances and history</h2>
+<div class="card table-wrap">
+    <table>
+        <thead><tr><th scope="col">Employee</th><th scope="col">Issue date</th><th scope="col">Original (NPR)</th><th scope="col">Monthly cap (NPR)</th><th scope="col">Balance (NPR)</th><th scope="col">Status and recovery history</th></tr></thead>
+        <tbody>
+            {% for advance in advances %}
+                <tr>
+                    <td>{{ advance.employee }}</td><td>{{ advance.issue_date|date:"j M Y" }}</td>
+                    <td>{{ advance.original_amount|floatformat:"2g" }}</td><td>{{ advance.monthly_recovery|floatformat:"2g" }}</td>
+                    <td>{{ advance.balance|floatformat:"2g" }}</td>
+                    <td>
+                        {% if advance.balance %}Pending{% else %}Fully recovered{% endif %}
+                        {% for payment in advance.recoveries.all %}
+                            <small><a href="{% url 'payroll:internal_record' payment.payroll_record_id %}">{{ payment.payroll_record.month|date:"M Y" }}</a> &middot; NPR {{ payment.amount|floatformat:"2g" }}</small>
+                        {% endfor %}
+                    </td>
+                </tr>
+            {% empty %}<tr><td colspan="6">No advances issued.</td></tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

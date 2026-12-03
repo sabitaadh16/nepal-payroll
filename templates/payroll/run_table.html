@@ -1,0 +1,16 @@
+<div class="card table-wrap">
+    <table>
+        <thead><tr><th scope="col">Run</th><th scope="col">Pay month</th><th scope="col">Fiscal year</th><th scope="col">Employees</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+            {% for run in runs %}
+                <tr>
+                    <td><a href="{% url 'payroll:run_detail' run.pk %}">Run {{ run.pk }}</a></td>
+                    <td>{{ run.month|date:"F Y" }}</td><td>{{ run.fiscal_year }}</td>
+                    <td>{{ run.get_employment_type_display|default:"All" }}</td><td>{{ run.get_status_display }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">No payroll runs yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

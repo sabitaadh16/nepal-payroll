@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Payroll Preview{% endblock %}
+{% block content %}
+<header class="page-header"><h1>Payroll Preview</h1></header>
+<form method="get" class="card filters">
+    {% for field in form %}
+    <div>
+        {{ field.label_tag }}
+        {{ field }}
+        {{ field.errors }}
+    </div>
+    {% endfor %}
+    <button class="button" type="submit">Calculate preview</button>
+</form>
+{% if result %}
+<header class="page-header">
+    <div>
+        <h2>{{ employee.name }}</h2>
+        <p class="subtitle">{{ employee.employee_id }} &middot; {{ employee.get_employment_type_display }} &middot; {{ month|date:"F Y" }}</p>
+    </div>
+</header>
+<div class="payroll-tables">
+    <div class="card table-wrap">
+        <table>
+            <caption>Earnings (NPR)</caption>
+            <tbody>
+                {% for line in result.earnings %}
+                    <tr><th scope="row">{{ line.label }}</th><td>{{ line.amount|floatformat:"2g" }}</td></tr>
+                {% endfor %}
+            </tbody>
+            <tfoot><tr><th scope="row">Gross salary</th><td>{{ result.gross|floatformat:"2g" }}</td></tr></tfoot>
+        </table>
+    </div>
+    <div class="card table-wrap">
+        <table>
+            <caption>Deductions (NPR)</caption>
+            <tbody>
+                {% for line in result.deductions %}
+                    <tr><th scope="row">{{ line.label }}</th><td>{{ line.amount|floatformat:"2g" }}</td></tr>
+                {% endfor %}
+            </tbody>
+            <tfoot><tr><th scope="row">Total deductions</th><td>{{ result.total_deductions|floatformat:"2g" }}</td></tr></tfoot>
+        </table>
+    </div>
+</div>
+<dl class="card details">
+    <div><dt>Net salary before advance recovery</dt><dd>NPR {{ result.net|floatformat:"2g" }}</dd></div>
+    {% if employee.employment_type == "SSF" %}
+    <div><dt>Employer SSF</dt><dd>NPR {{ result.employer_ssf|floatformat:"2g" }}</dd></div>
+    {% endif %}
+    <div><dt>Secret salary</dt><dd>NPR {{ secret_salary|floatformat:"2g" }}</dd></div><div><dt>Employer cost</dt><dd>NPR {{ result.employer_cost|floatformat:"2g" }}</dd></div>
+</dl>
+{% endif %}
+{% endblock %}

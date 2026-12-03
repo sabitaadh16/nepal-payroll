@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-header">
+    <h1>Dashboard</h1>
+    <div class="actions">
+        <a class="button secondary" href="{% url 'employees:add' %}">Add employee</a>
+        <a class="button secondary" href="{% url 'payroll:advances' %}">Issue advance</a>
+        <a class="button secondary" href="{% url 'payroll:payslips' %}">View payslips</a>
+        <a class="button" href="{% url 'payroll:runs' %}">Process payroll</a>
+    </div>
+</header>
+<p>Employee counts include inactive employees, except for the active count.</p>
+<section class="stats" aria-label="Employee counts">
+    <a class="card stat" href="{% url 'employees:list' %}"><span>Total employees</span><strong>{{ counts.total }}</strong></a>
+    <div class="card stat"><span>Active employees</span><strong>{{ counts.active }}</strong></div>
+    <a class="card stat" href="{% url 'employees:list' %}?employment_type=SSF"><span>SSF employees</span><strong>{{ counts.ssf }}</strong></a>
+    <a class="card stat" href="{% url 'employees:list' %}?employment_type=NON_SSF"><span>Non-SSF employees</span><strong>{{ counts.non_ssf }}</strong></a>
+    <a class="card stat" href="{% url 'payroll:advances' %}"><span>Outstanding advances (all periods, NPR)</span><strong>{{ outstanding|floatformat:"2g" }}</strong></a>
+</section>
+<h2>Latest finalized payroll{% if latest_month %} &middot; {{ latest_month|date:"F Y" }}{% endif %}</h2>
+{% if not latest_month %}<p>No finalized pay period yet.</p>{% endif %}
+<section class="stats" aria-label="Latest finalized payroll amounts">
+    <div class="card stat"><span>Gross (NPR)</span><strong>{{ totals.gross|floatformat:"2g" }}</strong></div>
+    <div class="card stat"><span>Total net payable (NPR)</span><strong>{{ totals.net|floatformat:"2g" }}</strong></div>
+    <div class="card stat"><span>Employer SSF (NPR)</span><strong>{{ totals.employer_ssf|floatformat:"2g" }}</strong></div>
+    <div class="card stat"><span>Internal employer cost (NPR)</span><strong>{{ totals.cost|floatformat:"2g" }}</strong></div>
+</section>
+<h2>Recent payroll runs</h2>
+{% include "payroll/run_table.html" %}
+{% endblock %}

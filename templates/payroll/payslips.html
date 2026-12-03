@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Payslips{% endblock %}
+{% block content %}
+<header class="page-header"><h1>{% if user.is_staff %}Payslips{% else %}My payslips{% endif %}</h1></header>
+{% if form %}
+<form class="card filters" method="get">
+    {{ form.non_field_errors }}
+    {% for field in form %}
+        <div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+    {% endfor %}
+    <button class="button" type="submit">Apply filters</button>
+    <a class="button secondary" href="{% url 'payroll:payslips' %}">Clear</a>
+</form>
+{% endif %}
+<div class="card table-wrap">
+    <table>
+        <thead><tr><th scope="col">Employee</th><th scope="col">Pay month</th><th scope="col">Type</th><th scope="col">Net (NPR)</th><th scope="col">Payslip</th></tr></thead>
+        <tbody>
+            {% for row in rows %}
+                <tr>
+                    <td>{{ row.employee_snapshot__name }}<small>{{ row.employee_snapshot__employee_id }}</small></td>
+                    <td>{{ row.month|date:"F Y" }}</td><td>{{ row.employee_snapshot__employment_type }}</td><td>{{ row.net|floatformat:"2g" }}</td>
+                    <td><a href="{% url 'payroll:payslip' row.pk %}" aria-label="View payslip for {{ row.employee_snapshot__name }}, {{ row.month|date:'F Y' }}">View payslip</a></td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">No finalized payslips found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

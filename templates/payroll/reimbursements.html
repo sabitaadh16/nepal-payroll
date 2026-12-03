@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Reimbursements{% endblock %}
+{% block content %}
+<header class="page-header">
+    <h1>Reimbursements</h1>
+    <a class="button" href="{% url 'admin:payroll_reimbursement_changelist' %}">Manage reimbursements</a>
+</header>
+<div class="card table-wrap">
+    <table>
+        <thead><tr><th scope="col">Employee</th><th scope="col">Description</th><th scope="col">Type</th><th scope="col">Amount (NPR)</th><th scope="col">Effective month</th><th scope="col">End month</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+            {% for record in records %}
+                <tr><td>{{ record.employee }}</td><td>{{ record.description }}</td><td>{{ record.get_kind_display }}</td><td>{{ record.amount|floatformat:"2g" }}</td><td>{{ record.effective_month|date:"M Y" }}</td><td>{{ record.end_month|date:"M Y"|default:"—" }}</td><td>{% if record.is_active %}Active{% else %}Stopped{% endif %}</td></tr>
+            {% empty %}<tr><td colspan="7">No reimbursements yet.</td></tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

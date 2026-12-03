@@ -1,0 +1,41 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Dashboard{% endblock %} | Nepal Payroll</title>
+    <link rel="stylesheet" href="{% static 'css/payroll.css' %}">
+    <script src="{% static 'js/confirm.js' %}" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="{% url 'dashboard' %}">Nepal Payroll</a>
+        <nav aria-label="Main navigation">
+            {% if user.is_staff %}
+                <a href="{% url 'dashboard' %}" {% if request.resolver_match.view_name == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
+                <a href="{% url 'employees:list' %}" {% if request.resolver_match.view_name == 'employees:list' or request.resolver_match.namespace == 'employees' %}aria-current="page"{% endif %}>Employees</a>
+                <a href="{% url 'payroll:allowances' %}" {% if request.resolver_match.view_name == 'payroll:allowances' %}aria-current="page"{% endif %}>Allowances</a>
+                <a href="{% url 'payroll:overtime' %}" {% if request.resolver_match.view_name == 'payroll:overtime' %}aria-current="page"{% endif %}>Overtime</a>
+                <a href="{% url 'payroll:reimbursements' %}" {% if request.resolver_match.view_name == 'payroll:reimbursements' %}aria-current="page"{% endif %}>Reimbursements</a>
+                <a href="{% url 'payroll:advances' %}" {% if request.resolver_match.view_name == 'payroll:advances' %}aria-current="page"{% endif %}>Salary Advances</a>
+                <a href="{% url 'payroll:preview' %}" {% if request.resolver_match.view_name == 'payroll:preview' %}aria-current="page"{% endif %}>Payroll Preview</a>
+                <a href="{% url 'payroll:runs' %}" {% if request.resolver_match.view_name == 'payroll:runs' or request.resolver_match.view_name == 'payroll:run_detail' or request.resolver_match.view_name == 'payroll:internal_record' %}aria-current="page"{% endif %}>Payroll Runs</a>
+                <a href="{% url 'payroll:payslips' %}" {% if request.resolver_match.view_name == 'payroll:payslips' %}aria-current="page"{% endif %}>Payslips</a>
+                <a href="{% url 'payroll:settings' %}" {% if request.resolver_match.view_name == 'payroll:settings' %}aria-current="page"{% endif %}>Payroll Settings</a>
+                <a href="{% url 'admin:index' %}">Django Admin</a>
+            {% elif user.is_authenticated %}
+                <a href="{% url 'payroll:my_payroll' %}" {% if request.resolver_match.view_name == 'payroll:my_payroll' or request.resolver_match.view_name == 'payroll:my_record' %}aria-current="page"{% endif %}>My payroll</a>
+                <a href="{% url 'payroll:payslips' %}" {% if request.resolver_match.view_name == 'payroll:payslips' %}aria-current="page"{% endif %}>My payslips</a>
+            {% endif %}
+        </nav>
+        {% if user.is_authenticated %}
+            <form class="logout" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="button secondary">Log out</button></form>
+        {% endif %}
+    </aside>
+    <main class="workspace">
+        {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

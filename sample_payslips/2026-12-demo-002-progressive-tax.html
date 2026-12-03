@@ -1,0 +1,192 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payslip DEMO-002 · December 2026</title>
+    
+        <style>* { box-sizing: border-box; }
+
+:root {
+    --navy: #112341;
+    --blue: #2056a6;
+    --muted: #455871;
+    --line: #d8e2ee;
+    --tint: #f2f6fc;
+    font: 15px/1.45 "Segoe UI", Arial, sans-serif;
+    color: var(--navy);
+}
+
+body { margin: 0; background: #edf2f8; }
+.payslip-controls {
+    width: min(calc(100% - 2rem), 210mm);
+    margin: 1.2rem auto .8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+.payslip-controls a { color: var(--blue); }
+.payslip-controls button {
+    border: 0;
+    border-radius: .3rem;
+    padding: .65rem 1rem;
+    background: var(--blue);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.payslip {
+    width: min(calc(100% - 2rem), 210mm);
+    margin: 0 auto 2rem;
+    padding: 11mm;
+    border-top: 4px solid var(--blue);
+    background: white;
+    box-shadow: 0 8px 24px #11234112;
+}
+.payslip-header, .pay-summary, .payslip-footer {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.payslip-header { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.company-name { font-size: 1.27rem; font-weight: 750; }
+address { color: var(--muted); font-style: normal; }
+.pay-period { text-align: right; white-space: nowrap; }
+.pay-period h1 { margin: 0; font-size: 1.75rem; line-height: 1.15; }
+.pay-period p { margin: .3rem 0 0; font-weight: 600; color: var(--blue); }
+
+.employee-details {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .7rem;
+    margin: 1rem 0 1.35rem;
+    padding: .85rem;
+    background: var(--tint);
+}
+dt { font-size: .8rem; color: var(--muted); }
+dd { margin: .12rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
+
+.statement { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1rem; }
+table { width: 100%; border-collapse: collapse; }
+caption { padding-bottom: .45rem; text-align: left; font-weight: 700; color: var(--blue); }
+th, td { padding: .43rem .45rem; border-bottom: 1px solid var(--line); text-align: left; }
+th { font-weight: 500; overflow-wrap: anywhere; }
+thead th, tfoot th, tfoot td { background: var(--tint); font-weight: 700; }
+th:last-child, td:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tbody th { text-align: left; }
+
+.pay-summary { margin-top: 1.25rem; justify-content: flex-end; align-items: stretch; }
+.employer-ssf, .net-pay { padding: .75rem 1rem; border: 1px solid var(--line); }
+.employer-ssf strong, .net-pay strong { display: block; font-variant-numeric: tabular-nums; }
+.net-pay { border-color: var(--blue); background: var(--tint); min-width: 13rem; }
+.net-pay strong { margin-top: .15rem; font-size: 1.55rem; }
+.payslip-footer {
+    margin-top: 1.2rem;
+    padding-top: .65rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .78rem;
+}
+
+@media screen and (max-width: 640px) {
+    .payslip { padding: 1rem; }
+    .employee-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .statement { grid-template-columns: minmax(0, 1fr); }
+    .pay-summary { flex-wrap: wrap; }
+}
+
+@page { size: A4 portrait; margin: 13mm; }
+
+@media print {
+    :root { font-size: 10pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    body { background: white; }
+    .payslip-controls { display: none !important; }
+    .payslip { width: auto; margin: 0; padding: 6mm 0 0; box-shadow: none; }
+    .payslip-header, .employee-details, tr, .pay-summary, .payslip-footer { break-inside: avoid; }
+    thead { display: table-header-group; }
+    tfoot { display: table-row-group; }
+}
+</style>
+    
+</head>
+<body class="payslip-page">
+    
+    <main class="payslip">
+        <header class="payslip-header">
+            <div>
+                <div class="company-name">Himalayan Meridian Services</div>
+                <address>Lazimpat, Kathmandu 44600, Nepal</address>
+            </div>
+            <div class="pay-period">
+                <h1>Payslip</h1>
+                <p>December 2026</p>
+            </div>
+        </header>
+
+        <dl class="employee-details">
+            <div><dt>Employee ID</dt><dd>DEMO-002</dd></div>
+            <div><dt>Full name</dt><dd>Suman Thapa</dd></div>
+            <div><dt>Department</dt><dd>Engineering</dd></div>
+            <div><dt>Designation</dt><dd>Developer</dd></div>
+            <div><dt>Employment type</dt><dd>SSF</dd></div>
+            <div><dt>Joining date</dt><dd>10 Feb 2025</dd></div>
+            <div><dt>Bank</dt><dd>Demo Bank</dd></div>
+            <div><dt>Account</dt><dd>•••• -002</dd></div>
+        </dl>
+
+        <div class="statement">
+            <table>
+                <caption>Earnings</caption>
+                <thead><tr><th scope="col">Description</th><th scope="col">Amount (NPR)</th></tr></thead>
+                <tbody>
+                    
+                    <tr><th scope="row">Basic salary</th><td>95,000.00</td></tr>
+                    
+                    <tr><th scope="row">Conveyance</th><td>2,000.00</td></tr>
+                    
+                    <tr><th scope="row">Dearness</th><td>3,500.00</td></tr>
+                    
+                    <tr><th scope="row">Overtime</th><td>6,000.00</td></tr>
+                    
+                    <tr><th scope="row">Recurring reimbursement: Internet expense</th><td>1,200.00</td></tr>
+                    
+                </tbody>
+                <tfoot><tr><th scope="row">Gross earnings</th><td>107,700.00</td></tr></tfoot>
+            </table>
+            <table>
+                <caption>Deductions</caption>
+                <thead><tr><th scope="col">Description</th><th scope="col">Amount (NPR)</th></tr></thead>
+                <tbody>
+                    
+                    <tr><th scope="row">Employee SSF</th><td>10,450.00</td></tr>
+                    
+                    <tr><th scope="row">Income tax (TDS)</th><td>1,271.67</td></tr>
+                    
+                    <tr><th scope="row">Internal security fund</th><td>1,900.00</td></tr>
+                    
+                    <tr><th scope="row">Advance recovery</th><td>0.00</td></tr>
+                    
+                </tbody>
+                <tfoot><tr><th scope="row">Total deductions</th><td>13,621.67</td></tr></tfoot>
+            </table>
+        </div>
+
+        <div class="pay-summary">
+            
+            <div class="employer-ssf"><span>Employer SSF contribution</span><strong>NPR 19,000.00</strong></div>
+            
+            <div class="net-pay"><span>Net payable</span><strong>NPR 94,078.33</strong></div>
+        </div>
+
+        <footer class="payslip-footer">
+            <span>This is a computer-generated payslip.</span>
+            <span>Generated 3 Dec 2026</span>
+        </footer>
+    </main>
+</body>
+</html>

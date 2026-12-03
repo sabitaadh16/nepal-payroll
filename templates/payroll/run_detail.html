@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Payroll run {{ run.pk }}{% endblock %}
+{% block content %}
+<a href="{% url 'payroll:runs' %}">Back to payroll runs</a>
+<header class="page-header">
+    <div><h1>{{ run }}</h1><p>{{ run.get_status_display }} &middot; FY {{ run.fiscal_year }}</p></div>
+    {% if run.status == "draft" %}
+        <div class="actions">
+            <form method="post" action="{% url 'payroll:finalize' run.pk %}" data-confirm="Finalize this payroll and apply eligible recoveries and payments?">{% csrf_token %}<button class="button">Finalize payroll</button></form>
+            <form method="post" action="{% url 'payroll:discard' run.pk %}" data-confirm="Discard this payroll draft?">{% csrf_token %}<button class="button secondary">Discard draft</button></form>
+        </div>
+    {% endif %}
+</header>
+{% if run.status == "draft" %}<p>Finalization recalculates from current records and applies eligible advance recoveries.</p>{% endif %}
+<div class="card table-wrap">
+    <table>
+        <thead><tr><th scope="col">Employee</th><th scope="col">Type</th><th scope="col">Gross (NPR)</th><th scope="col">Advance recovery (NPR)</th><th scope="col">{% if run.status == "draft" %}Net before advance recovery (NPR){% else %}Net (NPR){% endif %}</th><th scope="col">Internal employer cost (NPR)</th></tr></thead>
+        <tbody>
+            {% for record in run.records.all %}
+                <tr>
+                    <td><a href="{% url 'payroll:internal_record' record.pk %}">{{ record.employee_snapshot.name }}</a>
+                        {% if run.status == "finalized" %}<small><a href="{% url 'payroll:payslip' record.pk %}">View payslip</a></small>{% endif %}
+                    </td>
+                    <td>{{ record.employee_snapshot.employment_type }}</td><td>{{ record.gross|floatformat:"2g" }}</td>
+                    <td>{{ record.advance_recovery|floatformat:"2g" }}</td><td>{{ record.net|floatformat:"2g" }}</td><td>{{ record.employer_cost|floatformat:"2g" }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

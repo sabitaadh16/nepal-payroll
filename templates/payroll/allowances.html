@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Allowances{% endblock %}
+{% block content %}
+<header class="page-header">
+    <h1>Allowances</h1>
+    <div class="actions">
+        <a class="button secondary" href="{% url 'admin:payroll_allowance_changelist' %}">Manage allowance types</a>
+        <a class="button" href="{% url 'admin:payroll_employeeallowance_changelist' %}">Manage assignments</a>
+    </div>
+</header>
+<div class="card table-wrap" tabindex="0" role="region" aria-label="Monthly allowances">
+    <table>
+        <thead><tr><th scope="col">Employee</th><th scope="col">Allowance</th><th scope="col">Monthly amount (NPR)</th></tr></thead>
+        <tbody>
+            {% for assignment in assignments %}
+                <tr><td><a href="{{ assignment.employee.get_absolute_url }}">{{ assignment.employee }}</a></td><td>{{ assignment.allowance }}</td><td>{{ assignment.amount|floatformat:"2g" }}</td></tr>
+            {% empty %}
+                <tr><td colspan="3">No allowances assigned yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

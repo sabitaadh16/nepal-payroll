@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Employees{% endblock %}
+{% block content %}
+<header class="page-header">
+    <h1>Employees</h1>
+    <a class="button" href="{% url 'employees:add' %}">Add employee</a>
+</header>
+<form method="get" class="card filters">
+    <div>
+        <label for="search">Search employees</label>
+        <input type="search" id="search" name="q" value="{{ query }}" placeholder="Name, ID, department or designation">
+    </div>
+    <div>
+        <label for="employment-type">Employment type</label>
+        <select id="employment-type" name="employment_type">
+            <option value="">All types</option>
+            {% for value, label in employment_types %}
+                <option value="{{ value }}" {% if value == selected_type %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button class="button">Apply filters</button>
+    {% if query or selected_type %}<a class="button secondary" href="{% url 'employees:list' %}">Clear</a>{% endif %}
+</form>
+{% if employees %}
+<div class="card table-wrap" tabindex="0" role="region" aria-label="Employee directory">
+    <table>
+        <thead>
+            <tr><th scope="col">Employee</th><th scope="col">Department</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for employee in employees %}
+            <tr>
+                <td><a href="{{ employee.get_absolute_url }}">{{ employee.name }}</a><small>{{ employee.employee_id }} &middot; {{ employee.designation }}</small></td>
+                <td>{{ employee.department }}</td>
+                <td>{{ employee.get_employment_type_display }}</td>
+                <td>{% include "employees/status.html" %}</td>
+                <td><a href="{% url 'employees:edit' employee.pk %}" aria-label="Edit {{ employee.name }}">Edit</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="card empty">{% if query or selected_type %}No employees match your filters.{% else %}No employees have been added yet.{% endif %}</p>
+{% endif %}
+{% endblock %}

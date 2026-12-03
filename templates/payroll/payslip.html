@@ -1,0 +1,81 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payslip {{ employee.id }} · {{ month|date:"F Y" }}</title>
+    {% if standalone %}
+        <style>{{ stylesheet|safe }}</style>
+    {% else %}
+        <link rel="stylesheet" href="{% static 'css/payslip.css' %}">
+        <script src="{% static 'js/payslip.js' %}" defer></script>
+    {% endif %}
+</head>
+<body class="payslip-page">
+    {% if not standalone %}
+    <nav class="payslip-controls" aria-label="Payslip actions">
+        <a href="{% url 'payroll:payslips' %}">Back to payslips</a>
+        <button id="print-payslip" type="button">Print / Save as PDF</button>
+    </nav>
+    {% endif %}
+    <main class="payslip">
+        <header class="payslip-header">
+            <div>
+                <div class="company-name">{{ company_name }}</div>
+                <address>{{ company_address }}</address>
+            </div>
+            <div class="pay-period">
+                <h1>Payslip</h1>
+                <p>{{ month|date:"F Y" }}</p>
+            </div>
+        </header>
+
+        <dl class="employee-details">
+            <div><dt>Employee ID</dt><dd>{{ employee.id }}</dd></div>
+            <div><dt>Full name</dt><dd>{{ employee.name }}</dd></div>
+            <div><dt>Department</dt><dd>{{ employee.department }}</dd></div>
+            <div><dt>Designation</dt><dd>{{ employee.designation }}</dd></div>
+            <div><dt>Employment type</dt><dd>{{ employee.employment_type }}</dd></div>
+            <div><dt>Joining date</dt><dd>{{ employee.joining_date|date:"j M Y" }}</dd></div>
+            <div><dt>Bank</dt><dd>{{ employee.bank_name|default:"—" }}</dd></div>
+            <div><dt>Account</dt><dd>{{ employee.account|default:"—" }}</dd></div>
+        </dl>
+
+        <div class="statement">
+            <table>
+                <caption>Earnings</caption>
+                <thead><tr><th scope="col">Description</th><th scope="col">Amount (NPR)</th></tr></thead>
+                <tbody>
+                    {% for line in earnings %}
+                    <tr><th scope="row">{{ line.label }}</th><td>{{ line.amount|floatformat:"2g" }}</td></tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot><tr><th scope="row">Gross earnings</th><td>{{ gross|floatformat:"2g" }}</td></tr></tfoot>
+            </table>
+            <table>
+                <caption>Deductions</caption>
+                <thead><tr><th scope="col">Description</th><th scope="col">Amount (NPR)</th></tr></thead>
+                <tbody>
+                    {% for line in deductions %}
+                    <tr><th scope="row">{{ line.label }}</th><td>{{ line.amount|floatformat:"2g" }}</td></tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot><tr><th scope="row">Total deductions</th><td>{{ total_deductions|floatformat:"2g" }}</td></tr></tfoot>
+            </table>
+        </div>
+
+        <div class="pay-summary">
+            {% if employer_ssf is not None %}
+            <div class="employer-ssf"><span>Employer SSF contribution</span><strong>NPR {{ employer_ssf|floatformat:"2g" }}</strong></div>
+            {% endif %}
+            <div class="net-pay"><span>Net payable</span><strong>NPR {{ net|floatformat:"2g" }}</strong></div>
+        </div>
+
+        <footer class="payslip-footer">
+            <span>This is a computer-generated payslip.</span>
+            <span>Generated {{ generated_date|date:"j M Y" }}</span>
+        </footer>
+    </main>
+</body>
+</html>

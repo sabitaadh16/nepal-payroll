@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Payroll runs{% endblock %}
+{% block content %}
+<header class="page-header"><h1>Payroll runs</h1></header>
+<form method="post" class="card form-card">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="actions">
+        <button class="button secondary" name="action" value="preview">Preview payroll</button>
+        <button class="button" name="action" value="draft">Generate draft</button>
+    </div>
+</form>
+{% if preview %}
+<h2>Preview &middot; {{ month|date:"F Y" }}</h2>
+<div class="card table-wrap">
+    <table>
+        <thead><tr><th scope="col">Employee</th><th scope="col">Gross (NPR)</th><th scope="col">Net before advance recovery (NPR)</th><th scope="col">Internal employer cost (NPR)</th></tr></thead>
+        <tbody>
+            {% for employee, result in preview %}
+                <tr><td>{{ employee }}</td><td>{{ result.gross|floatformat:"2g" }}</td><td>{{ result.net|floatformat:"2g" }}</td><td>{{ result.employer_cost|floatformat:"2g" }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+<h2>Run history</h2>
+{% include "payroll/run_table.html" %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Delete employee{% endblock %}
+{% block content %}
+<header class="page-header"><h1>Delete employee</h1></header>
+<form method="post" class="card form-card">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <p>Permanently delete <strong>{{ employee.name }}</strong> ({{ employee.employee_id }})?</p>
+    <div class="actions">
+        <button class="button danger" type="submit">Delete employee</button>
+        <a class="button secondary" href="{{ employee.get_absolute_url }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}
